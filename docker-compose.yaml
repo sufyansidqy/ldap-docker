@@ -1,0 +1,41 @@
+services:
+  # LDAP Server (Penyedia Data User)
+  ldap-server:
+    image: osixia/openldap
+    ports:
+      - "389:389"   # Port LDAP standar
+      - "636:636"   # Port LDAPS (SSL)
+    environment:
+      - LDAP_ORGANISATION=Gowap
+      - LDAP_DOMAIN=dev.gowap.id
+      - LDAP_ADMIN_PASSWORD=admin
+    volumes:
+      - ldap-data:/var/lib/ldap
+      - ldap-config:/etc/ldap/slapd.d
+      - ./bootstrap:/container/service/slapd/assets/config/bootstrap/ldif/custom
+    command: --copy-service
+
+  # Admin UI (Opsional - untuk lihat data user lewat browser)
+  phpldapadmin:
+    image: osixia/phpldapadmin
+    ports:
+      - "8081:80"
+    environment:
+      - PHPLDAPADMIN_LDAP_HOSTS=ldap-server
+      - PHPLDAPADMIN_HTTPS=false
+    depends_on:
+      - ldap-server
+
+  # Aplikasi Gowap kamu
+  # gowap:
+  #   build: .
+  #   environment:
+  #     - LDAP_URL=ldap://ldap-server:389
+  #     - LDAP_BIND_DN=cn=admin,dc=dev,dc=gowap,dc=id
+  #     - LDAP_BIND_PW=admin
+  #   depends_on:
+  #     - ldap-server
+
+volumes:
+  ldap-data:
+  ldap-config:

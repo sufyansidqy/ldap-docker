@@ -1,0 +1,16 @@
+# OU untuk Users
+dn: ou=gowap-users,dc=dev,dc=gowap,dc=id
+objectClass: organizationalUnit
+ou: gowap-users
+
+# OU untuk Groups
+dn: ou=gowap-groups,dc=dev,dc=gowap,dc=id
+objectClass: organizationalUnit
+ou: gowap-groups
+
+# Default Group (dibutuhkan untuk GID Number saat buat user)
+dn: cn=gowap,ou=gowap-groups,dc=dev,dc=gowap,dc=id
+objectClass: posixGroup
+cn: gowap
+gidNumber: 5000
+description: Default group untuk semua user Gowap
